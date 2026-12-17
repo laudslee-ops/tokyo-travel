@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152434">
+  <title>도쿄 가족여행 일정</title>
+  <link rel="stylesheet" href="tokyo-nav.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2ec;
+      --card: #fffdf9;
+      --navy: #152434;
+      --ink: #202b34;
+      --muted: #58646d;
+      --line: #e5dfd4;
+      --accent: #a44627;
+      --link: #24566a;
+      --radius: 20px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 16px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.65 system-ui, -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--link); text-underline-offset: .22em; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid #23768a; outline-offset: 4px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { line-height: 1.24; }
+    .wrap { width: min(100% - 40px, 860px); margin-inline: auto; }
+
+    .masthead {
+      color: #fffbf2;
+      border-bottom: 4px solid #c4764d;
+      background: radial-gradient(ellipse at 93% 95%, #59414b 0, transparent 56%), var(--navy);
+    }
+    .masthead .site-nav {
+      --nav-text: #d2dbe1;
+      --nav-current: #fff4e3;
+      --nav-fill: #ffffff14;
+      --nav-border: #ffffff38;
+      --nav-focus: #ebc7ae;
+      margin-bottom: 0;
+      padding-top: 20px;
+    }
+    .hero { padding: 35px 0 44px; }
+    .hero h1 { font-size: clamp(2rem, 5.7vw, 3.55rem); letter-spacing: -.055em; }
+    .hero p { margin-top: 10px; color: #e5dcd1; font-size: .92rem; }
+
+    main { padding: 31px 0 40px; }
+    .overview h2 { font-size: 1.35rem; margin-bottom: 13px; }
+    .table-wrap, .day-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+    .table-wrap { overflow: clip; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th, td { text-align: left; padding: 10px 20px; }
+    thead th { background: #ece7df; color: var(--muted); font-size: .8rem; font-weight: 700; }
+    tbody tr + tr { border-top: 1px solid var(--line); }
+    tbody th { width: 31%; font-weight: 700; white-space: nowrap; }
+    tbody tr:first-child { background: #fbede4; }
+    .day-number { color: var(--muted); font-size: .75rem; font-weight: 500; margin-left: 8px; }
+    .upcoming { color: var(--muted); font-size: .86rem; }
+    .day-link { display: flex; justify-content: space-between; align-items: center; gap: 7px; color: #853c24; font-weight: 760; padding: 2px 0; }
+    .link-action { font-size: .76rem; white-space: nowrap; }
+
+    .day-panel { margin-top: 18px; }
+    .day-summary, .choices > summary, .credits > summary { cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .day-summary {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 22px 25px;
+      border-radius: calc(var(--radius) - 1px);
+      color: #fffaf2;
+      background: var(--navy);
+    }
+    .day-panel[open] > .day-summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+    .day-heading { display: block; font-size: clamp(1.45rem, 4.8vw, 2.1rem); font-weight: 780; line-height: 1.15; letter-spacing: -.045em; }
+    .day-caption { display: block; margin-top: 6px; color: #e0d4c7; font-size: .86rem; }
+    .chevron { display: inline-block; width: .62em; height: .62em; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); margin-right: 4px; margin-bottom: .23em; }
+    details[open] > summary .chevron { transform: rotate(225deg); margin-bottom: -.23em; }
+    .timeline { margin: 0; padding: 9px 25px 0; list-style: none; }
+    .stop { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 23px; position: relative; padding: 21px 0 22px; }
+    .stop + .stop { border-top: 1px solid var(--line); }
+    .time { color: var(--accent); font-size: .93rem; font-weight: 780; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .stop h3 { font-size: 1.12rem; letter-spacing: -.025em; }
+    .stop p { margin-top: 6px; color: var(--muted); font-size: .91rem; }
+    .with-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(124px, 192px); align-items: start; gap: 16px; }
+    .stop-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #373c44;
+    }
+    .stop-photo figcaption { margin-top: 5px; color: var(--muted); font-size: .73rem; line-height: 1.4; }
+    .choices { margin-top: 12px; border: 1px solid var(--line); background: #f6f1ea; border-radius: 11px; }
+    .choices > summary { display: flex; align-items: center; justify-content: space-between; padding: 9px 13px; color: #684532; font-size: .91rem; font-weight: 750; }
+    .choices ul { margin: 0; padding: 0 13px 6px; list-style: none; }
+    .choices li { padding: 8px 0; border-top: 1px solid #e9e0d5; font-size: .87rem; }
+    .choices li a { font-weight: 740; }
+    .choices li span { display: block; color: var(--muted); margin-top: 1px; }
+    .detail-source, .jump-back { font-size: .79rem; }
+    .detail-source { display: inline-block; margin-top: 6px; }
+    .jump-back { padding: 3px 25px 19px; }
+    .credits { margin-top: 19px; padding-inline: 3px; color: var(--muted); font-size: .77rem; }
+    .credits > summary { text-decoration: underline; text-underline-offset: .2em; }
+    .credits ul { padding-left: 20px; margin: 8px 0; }
+
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 28px); }
+      .hero { padding: 27px 0 32px; }
+      main { padding-top: 24px; }
+      th, td { padding: 10px 12px; }
+      tbody th { width: 34%; }
+      .day-number { display: none; }
+      .day-summary { padding: 17px 15px; }
+      .timeline { padding: 5px 15px 0; }
+      .stop { grid-template-columns: minmax(0, 1fr); gap: 5px; padding: 15px 0 16px; }
+      .time { font-size: .83rem; }
+      .with-photo { grid-template-columns: minmax(0, 1fr) minmax(94px, 36%); gap: 10px; }
+      .stop-photo figcaption { font-size: .66rem; }
+      .jump-back { padding: 3px 15px 16px; }
+    }
+    @media (max-width: 335px) { .link-action { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <nav class="site-nav" aria-label="도쿄 여행 메뉴">
+        <a href="#schedule" aria-current="page">일정표</a>
+        <a href="./">관광 가이드</a>
+        <a href="tokyo-food.html">먹거리 가이드</a>
+      </nav>
+      <div class="hero">
+        <h1>도쿄 가족여행 일정</h1>
+        <p>2027년 1월 28일–2월 1일 · 도쿄 현지 시각</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="schedule" class="overview" aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading">전체 일정</h2>
+      <div class="table-wrap">
+        <table aria-labelledby="schedule-heading">
+          <thead><tr><th scope="col">날짜</th><th scope="col">일정</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><time datetime="2027-01-28">1.28 목</time><span class="day-number">1일차</span></th>
+              <td><a class="day-link" id="day-1-link" href="#day-1" aria-controls="day-1"><span>아사쿠사의 밤</span><span class="link-action">일정 보기&nbsp; ↓</span></a></td>
+            </tr>
+            <tr><th scope="row"><time datetime="2027-01-29">1.29 금</time><span class="day-number">2일차</span></th><td class="upcoming">정리 예정</td></tr>
+            <tr><th scope="row"><time datetime="2027-01-30">1.30 토</time><span class="day-number">3일차</span></th><td class="upcoming">정리 예정</td></tr>
+            <tr><th scope="row"><time datetime="2027-01-31">1.31 일</time><span class="day-number">4일차</span></th><td class="upcoming">정리 예정</td></tr>
+            <tr><th scope="row"><time datetime="2027-02-01">2.1 월</time><span class="day-number">5일차</span></th><td class="upcoming">정리 예정</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <details class="day-panel" id="day-1">
+      <summary class="day-summary">
+        <span>
+          <span class="day-heading">아사쿠사의 밤</span>
+          <span class="day-caption">1.28 목 · 첫 저녁, 센소지 야경, 스미다강 산책</span>
+        </span>
+        <span class="chevron" aria-hidden="true"></span>
+      </summary>
+      <ol class="timeline" aria-label="1일차 시간별 일정">
+        <li class="stop">
+          <div class="time">16:00</div>
+          <div>
+            <h3>고마고메 숙소 체크인</h3>
+            <p>짐을 풀고 잠깐 쉬었다가 나와요.</p>
+          </div>
+        </li>
+        <li class="stop">
+          <div class="time">16:30</div>
+          <div>
+            <h3>아사쿠사로 출발</h3>
+            <p>고마고메에서 JR 야마노테선으로 우에노까지, 우에노에서 긴자선으로 갈아타고 아사쿠사로 가요.</p>
+            <a class="detail-source" href="https://www.jorudan.co.jp/norikae/route/%E9%A7%92%E8%BE%BC_%E6%B5%85%E8%8D%89.html">고마고메–아사쿠사 환승 안내</a>
+          </div>
+        </li>
+        <li class="stop">
+          <div class="time">17:30경</div>
+          <div>
+            <h3>일본에서의 첫 저녁</h3>
+            <p>철판 요리, 솥밥, 장어, 규카츠 중 가족이 끌리는 곳으로 골라요.</p>
+            <details class="choices">
+              <summary>저녁 식당 후보 5곳 <span class="chevron" aria-hidden="true"></span></summary>
+              <ul>
+                <li><a href="https://tsurujirou.com/store/honten.html">츠루지로 본점</a><span>오코노미야키·야키소바 · 평일 예약은 방문 30일 이내</span></li>
+                <li><a href="https://www.monjadaruma.com/shop/asakusa.php">몬자 다루마 아사쿠사점</a><span>몬자야키·오코노미야키 · 처음이면 직원에게 조리를 부탁할 수 있어요.</span></li>
+                <li><a href="https://ganso-kamameshi-haru.com/">가마메시 하루</a><span>일본식 솥밥 · 주문이 들어가면 한 솥씩 지어요.</span></li>
+                <li><a href="https://booking.ebica.jp/webrsv/search/e014147801/30952">우나테츠 아사쿠사역 앞 본점</a><span>장어덮밥·히츠마부시 · 아사쿠사역과 강변 사이에 있어요.</span></li>
+                <li><a href="https://www.tablecheck.com/ja/shops/asakusa-gyukatsu/reserve">아사쿠사 규카츠</a><span>소고기 튀김 · 시간 지정은 우선 안내 방식이에요.</span></li>
+              </ul>
+            </details>
+          </div>
+        </li>
+        <li class="stop">
+          <div class="time">18:50–19:20</div>
+          <div class="with-photo">
+            <div>
+              <h3>조명이 켜진 센소지</h3>
+              <p>가미나리몬에서 나카미세를 지나 호조몬, 오층탑, 센소지 본당 외관까지 걸어요. 나카미세에서는 셔터에 그려진 그림도 볼 수 있어요.</p>
+              <a class="detail-source" href="https://www.senso-ji.jp/info/lightup.html">센소지 조명 안내</a>
+            </div>
+            <figure class="stop-photo">
+              <img src="tokyo-schedule-assets/sensoji.jpg" width="480" height="300" loading="lazy" decoding="async" alt="주황빛 조명이 켜진 센소지 오층탑과 호조몬">
+              <figcaption>센소지 오층탑과 호조몬</figcaption>
+            </figure>
+          </div>
+        </li>
+        <li class="stop">
+          <div class="time">19:20–19:40</div>
+          <div class="with-photo">
+            <div>
+              <h3>문화관광센터에서 내려다보는 아사쿠사</h3>
+              <p>가미나리몬 맞은편으로 돌아와 8층 무료 전망 테라스에 올라요. 방금 걸어온 나카미세를 위에서 내려다볼 수 있어요. 테라스는 22:00까지예요.</p>
+              <a class="detail-source" href="https://www.city.taito.lg.jp/bunka_kanko/kankoinfo/info/oyakudachi/kankocenter/a-tic-gaiyo.html">전망 테라스 운영 안내</a>
+            </div>
+            <figure class="stop-photo">
+              <img src="tokyo-schedule-assets/nakamise.jpg" width="480" height="300" loading="lazy" decoding="async" alt="해 질 무렵 문화관광센터에서 내려다본 나카미세와 센소지">
+              <figcaption>전망 테라스에서 본 나카미세</figcaption>
+            </figure>
+          </div>
+        </li>
+        <li class="stop">
+          <div class="time">19:40–20:20</div>
+          <div class="with-photo">
+            <div>
+              <h3>스미다강 너머의 스카이트리</h3>
+              <p>아즈마바시 주변의 아사쿠사 쪽 강변을 걸으며 스카이트리 외관을 봐요. 강바람이 차면 사진 몇 장 찍고 카페로 들어가도 좋아요.</p>
+              <a class="detail-source" href="./#area-asakusa">아사쿠사 확대 지도</a>
+            </div>
+            <figure class="stop-photo">
+              <img src="tokyo-schedule-assets/sumida.jpg" width="480" height="300" loading="lazy" decoding="async" alt="스미다강 너머로 조명이 켜진 도쿄 스카이트리">
+              <figcaption>스미다강과 스카이트리</figcaption>
+            </figure>
+          </div>
+        </li>
+        <li class="stop">
+          <div class="time">20:20–20:50</div>
+          <div>
+            <h3>강변 산책 뒤 따뜻한 차</h3>
+            <p>강을 보며 한 잔 하고 싶으면 카페 뫼르소, 역으로 가는 길에 간단히 쉬려면 가까운 매장을 골라요.</p>
+            <details class="choices">
+              <summary>저녁 카페 후보 3곳 <span class="chevron" aria-hidden="true"></span></summary>
+              <ul>
+                <li><a href="https://cafe-meursault.jp/map.html">카페 뫼르소</a><span>아즈마바시와 고마가타바시 사이 강변 · 홍차·커피·케이크 · 음료 주문 21:00까지</span></li>
+                <li><a href="https://shop.tullys.co.jp/detail/1000666">털리스 도부 아사쿠사역점</a><span>도부역 2층 콘코스 · 목요일 21:00까지</span></li>
+                <li><a href="https://store.starbucks.co.jp/detail-1604/">스타벅스 가미나리몬점</a><span>가미나리몬 옆 · 22:00까지</span></li>
+              </ul>
+            </details>
+          </div>
+        </li>
+        <li class="stop">
+          <div class="time">21:00경</div>
+          <div>
+            <h3>고마고메로 돌아가기</h3>
+            <p>아사쿠사에서 긴자선으로 우에노까지, JR 야마노테선으로 갈아타고 고마고메로 돌아와요.</p>
+          </div>
+        </li>
+        <li class="stop">
+          <div class="time">21:40경</div>
+          <div>
+            <h3>편의점 간식 사서 숙소로</h3>
+            <p>고마고메에 도착하면 숙소 가는 길에 편의점에 들러요. 푸딩이나 모찌, 계절 한정 과자를 하나씩 골라 첫날 밤 간식으로 먹어요.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="jump-back"><a href="#schedule">전체 일정표로 ↑</a></div>
+    </details>
+
+    <details class="credits">
+      <summary>사진 출처와 라이선스</summary>
+      <ul>
+        <li>센소지 · DimiTalen · <a href="https://commons.wikimedia.org/wiki/File:Five-storied_pagoda_and_Sens%C5%8D-ji_H%C5%8Dz%C5%8Dmon_at_night,_Asakusa,_Tokyo,_2016.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+        <li>나카미세 · Prcmise · <a href="https://commons.wikimedia.org/wiki/File:Overview_of_Sensoji_temple.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>스미다강 · Kakidai · <a href="https://commons.wikimedia.org/wiki/File:Skytree_%26_Asahi_Breweries_Building,_from_Azumabashi,_Asakusa_2012_%E2%85%A1.JPG">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+      </ul>
+      <p>사진은 작은 화면에 맞춰 크기와 표시 영역을 조정했습니다.</p>
+    </details>
+  </main>
+
+  <script>
+    const firstDay = document.getElementById('day-1');
+    const firstDayLink = document.getElementById('day-1-link');
+    function openLinkedDay() {
+      if (window.location.hash === '#day-1') firstDay.open = true;
+    }
+    firstDayLink.addEventListener('click', () => { firstDay.open = true; });
+    window.addEventListener('hashchange', openLinkedDay);
+    openLinkedDay();
+  </script>
+</body>
+</html>

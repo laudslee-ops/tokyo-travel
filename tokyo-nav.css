@@ -1,0 +1,40 @@
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 12px;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.site-nav a {
+  display: block;
+  padding: .45em .75em;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--nav-text, #3d5064);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav a:hover {
+  background: var(--nav-fill, #edf3f8);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.site-nav a[aria-current="page"] {
+  border-color: var(--nav-border, #d7e4ef);
+  color: var(--nav-current, #1d3f5a);
+  background: var(--nav-fill, #edf3f8);
+  font-weight: 750;
+}
+
+.site-nav a:focus-visible {
+  outline: 2px solid var(--nav-focus, #23768a);
+  outline-offset: 2px;
+}
+
+@media print {
+  .site-nav { display: none; }
+}
